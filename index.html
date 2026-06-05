@@ -1,189 +1,1160 @@
-
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singapore Data Hub × SSC Initiative</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  .slide { font-family: var(--font-sans); padding: 1.5rem; background: #f4f4f0; border-radius: var(--border-radius-lg); }
-  .slide-title { font-size: 18px; font-weight: 500; color: #1a1a1a; margin: 0 0 1rem; }
-  .slide-title span { color: #555; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .panel { border-radius: var(--border-radius-lg); overflow: hidden; }
-  .panel-a { background: #1a2640; color: #fff; }
-  .panel-b { background: #fff; border: 0.5px solid #ccc; color: #1a1a1a; }
-  .panel-header { padding: 0.75rem 1rem; text-align: center; font-size: 15px; font-weight: 500; }
-  .panel-a .panel-header { background: #1e3058; color: #8ab4e8; border-bottom: 1px solid #2c4070; }
-  .panel-b .panel-header { background: #f0f4ff; color: #1e3a8a; border-bottom: 0.5px solid #ccc; }
-  .section { padding: 0.75rem 1rem; }
-  .panel-a .section { border-bottom: 1px solid #2c4070; }
-  .panel-b .section { border-bottom: 0.5px solid #e5e7eb; }
-  .section:last-child { border-bottom: none; }
-  .row-num { display: flex; align-items: flex-start; gap: 0.6rem; }
-  .num-badge { width: 22px; height: 22px; border-radius: 50%; background: #3b5080; color: #8ab4e8; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .panel-b .num-badge { background: #e8edf8; color: #1e3a8a; }
-  .section-label { font-size: 12px; color: #8ab4e8; font-weight: 500; margin-bottom: 4px; }
-  .panel-b .section-label { color: #6b7280; }
-  .section-body { font-size: 12px; line-height: 1.6; color: #c8d6ea; }
-  .panel-b .section-body { color: #374151; }
-  .cost-box { background: #243451; border-radius: 6px; margin-top: 8px; overflow: hidden; }
-  .panel-b .cost-box { background: #f9fafb; border: 0.5px solid #e5e7eb; }
-  .cost-header { background: #2e4472; padding: 6px 10px; font-size: 12px; color: #c8d6ea; display: flex; justify-content: space-between; }
-  .panel-b .cost-header { background: #f0f4ff; color: #374151; }
-  .cost-row { display: flex; justify-content: space-between; padding: 4px 10px; font-size: 12px; color: #a8bdd4; border-top: 1px solid #2c4070; }
-  .panel-b .cost-row { color: #4b5563; border-top: 0.5px solid #e5e7eb; }
-  .cost-label-col { color: #7a9cc0; font-weight: 500; font-size: 11px; padding: 6px 10px 2px; }
-  .panel-b .cost-label-col { color: #6b7280; }
-  .total-row { display: flex; gap: 0; margin-top: 8px; }
-  .total-label { background: #1e3058; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #8ab4e8; border-radius: 4px 0 0 4px; flex: 1; }
-  .total-val { background: #2e4472; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #fff; border-radius: 0 4px 4px 0; }
-  .panel-b .total-label { background: #e8edf8; color: #1e3a8a; }
-  .panel-b .total-val { background: #d1daf5; color: #1e3a8a; }
-  .bullet-list { list-style: none; padding: 0; margin: 6px 0 0; }
-  .bullet-list li { font-size: 12px; color: #a8bdd4; padding: 2px 0 2px 12px; position: relative; line-height: 1.5; }
-  .bullet-list li::before { content: '•'; position: absolute; left: 0; color: #6a8cb0; }
-  .panel-b .bullet-list li { color: #374151; }
-  .bullet-list li strong { color: #c8d6ea; }
-  .panel-b .bullet-list li strong { color: #1e3a8a; }
-  .logos { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
-  .logo-chip { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; background: #2e4472; color: #8ab4e8; }
-  .panel-b .logo-chip { background: #e8edf8; color: #1e3a8a; }
-  .recommendation { margin-top: 1rem; background: #fff; border-radius: var(--border-radius-md); border-left: 3px solid #1e3a8a; padding: 0.6rem 1rem; font-size: 12px; color: #374151; line-height: 1.6; }
-  .rec-label { font-weight: 500; color: #1e3a8a; margin-right: 4px; }
-  .opex-grid { display: grid; grid-template-columns: auto 1fr; gap: 0; }
-  .opex-side { background: #1a2e4a; padding: 6px 8px; font-size: 10px; font-weight: 500; color: #8ab4e8; display: flex; align-items: center; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); border-radius: 0 0 0 4px; }
-  .panel-b .opex-side { background: #e8edf8; color: #1e3a8a; }
+:root {
+  --navy: #0f2044;
+  --navy2: #1a3160;
+  --blue: #2563a8;
+  --blue-light: #3b82c4;
+  --accent: #4fb3e8;
+  --accent2: #00c2a8;
+  --gold: #f0a500;
+  --red: #e05252;
+  --bg: #f0f4f9;
+  --white: #ffffff;
+  --text: #1a2640;
+  --muted: #5a6a82;
+  --border: #cdd8e8;
+  --card: #ffffff;
+  --tag-bg: #e6eef7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; gap: 0;
+  height: 52px; padding: 0 1.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+.nav-logo { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .5px; white-space: nowrap; margin-right: 1.5rem; }
+.nav-slides { display: flex; gap: 4px; overflow-x: auto; flex: 1; padding: 4px 0; scrollbar-width: none; }
+.nav-slides::-webkit-scrollbar { display: none; }
+.nav-dot {
+  width: 28px; height: 28px; border-radius: 5px; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5);
+  font-size: 10px; font-weight: 600; transition: all .15s; flex-shrink: 0;
+}
+.nav-dot:hover { background: rgba(79,179,232,0.25); color: var(--accent); }
+.nav-dot.active { background: var(--accent); color: var(--navy); }
+.nav-section { font-size: 11px; color: rgba(255,255,255,0.35); white-space: nowrap; align-self: center; padding: 0 6px; }
+.nav-arrows { display: flex; gap: 6px; margin-left: 1rem; }
+.nav-btn { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: background .15s; }
+.nav-btn:hover { background: var(--blue-light); }
+.slide-counter { font-size: 12px; color: rgba(255,255,255,0.4); margin-left: .5rem; white-space: nowrap; font-family: 'DM Mono', monospace; }
+
+/* ── SLIDES ── */
+main { padding-top: 52px; }
+.slide { display: none; min-height: calc(100vh - 52px); padding: 2.5rem 3rem; animation: fadeIn .2s ease; }
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* footer tag */
+.footer-tag { font-size: 11px; color: var(--muted); margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); letter-spacing: .3px; }
+
+/* ── TYPOGRAPHY HELPERS ── */
+.slide-meta { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+.slide-title { font-size: 22px; font-weight: 600; color: var(--navy); margin-bottom: .3rem; line-height: 1.3; }
+.slide-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 1.8rem; }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+
+/* ── CARDS ── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; }
+.card-navy { background: var(--navy); border-color: var(--navy2); color: #fff; }
+.card-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+/* pillar card */
+.pillar-num { font-size: 28px; font-weight: 300; color: var(--accent); line-height: 1; margin-bottom: .25rem; }
+.pillar-label { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.pillar-title { font-size: 16px; font-weight: 600; color: #fff; margin: .4rem 0 .8rem; }
+.pillar-sub { font-size: 12px; font-weight: 600; color: var(--accent); margin: .6rem 0 .2rem; }
+.pillar-list { list-style: none; }
+.pillar-list li { font-size: 12px; color: rgba(255,255,255,0.75); padding: 2px 0 2px 12px; position: relative; }
+.pillar-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); }
+
+/* tag chip */
+.chip { display: inline-block; background: var(--tag-bg); color: var(--blue); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin: 2px; }
+.chip-accent { background: rgba(79,179,232,0.12); color: var(--accent); }
+.chip-navy { background: rgba(15,32,68,0.08); color: var(--navy); }
+
+/* bullet list */
+.blist { list-style: none; }
+.blist li { font-size: 13px; color: var(--text); padding: 4px 0 4px 16px; position: relative; line-height: 1.5; }
+.blist li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 6px; }
+.blist.sm li { font-size: 12px; }
+.blist.white li { color: rgba(255,255,255,0.8); }
+.blist.white li::before { color: var(--accent2); }
+
+/* arrow banner */
+.arrow-banner { background: var(--navy); color: #fff; border-radius: 8px; padding: .6rem 1.2rem; font-size: 12px; display: flex; align-items: center; gap: .5rem; margin: 1rem 0; }
+.arrow-banner .arr { color: var(--accent); font-size: 16px; }
+
+/* table */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { background: var(--navy); color: #fff; padding: 8px 12px; text-align: left; font-weight: 500; font-size: 12px; }
+.tbl td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: #f7fafd; }
+.tbl .total td { background: #e8f0f9; font-weight: 600; color: var(--navy); }
+.tbl .highlight td { background: #fff8e6; }
+
+/* phase pill */
+.phase-pill { background: var(--blue); color: #fff; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; display: inline-block; margin-bottom: .5rem; }
+.phase-pill.p2 { background: var(--blue-light); }
+.phase-pill.p3 { background: var(--accent2); color: var(--navy); }
+
+/* divider */
+.divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+
+/* stat box */
+.stat-box { text-align: center; padding: 1rem; }
+.stat-num { font-size: 28px; font-weight: 600; color: var(--navy); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: .2rem; }
+
+/* recommendation bar */
+.rec-bar { background: #fffbea; border: 1px solid #fde68a; border-left: 4px solid var(--gold); border-radius: 8px; padding: .8rem 1.2rem; font-size: 13px; color: var(--text); margin-top: 1rem; line-height: 1.6; }
+.rec-bar strong { color: var(--navy); }
+
+/* flow row */
+.flow-row { display: flex; gap: .5rem; align-items: stretch; flex-wrap: wrap; }
+.flow-box { flex: 1; min-width: 120px; }
+.flow-arrow { display: flex; align-items: center; color: var(--accent); font-size: 18px; }
+
+/* cost table */
+.cost-section { background: var(--navy2); border-radius: 8px; overflow: hidden; margin-top: .8rem; }
+.cost-header { background: var(--blue); padding: 6px 12px; font-size: 11px; font-weight: 600; color: #fff; display: flex; justify-content: space-between; }
+.cost-row-item { display: flex; justify-content: space-between; padding: 5px 12px; font-size: 12px; color: rgba(255,255,255,0.8); border-top: 1px solid rgba(255,255,255,0.08); }
+.cost-label-side { background: rgba(0,0,0,0.2); padding: 4px 12px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.cost-total { display: flex; gap: 0; margin-top: 8px; }
+.cost-total-label { background: var(--navy); padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--accent); border-radius: 6px 0 0 6px; flex: 1; }
+.cost-total-val { background: var(--blue); padding: 8px 14px; font-size: 13px; font-weight: 600; color: #fff; border-radius: 0 6px 6px 0; }
+
+/* section row numbered */
+.num-row { display: flex; gap: .8rem; align-items: flex-start; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.num-row:last-child { border-bottom: none; }
+.num-badge { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--accent); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.num-badge.light { background: var(--tag-bg); color: var(--blue); }
+.num-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .3rem; }
+
+/* slide 1 cover */
+.cover-wrap { min-height: calc(100vh - 52px); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a4080 100%); margin: -2.5rem -3rem; padding: 4rem 3rem; }
+.cover-inner { text-align: center; max-width: 640px; }
+.cover-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+.cover-title { font-size: 38px; font-weight: 600; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+.cover-title span { color: var(--accent); }
+.cover-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; line-height: 1.7; }
+.cover-divider { width: 60px; height: 3px; background: var(--accent2); margin: 0 auto 2rem; border-radius: 2px; }
+.cover-tag { display: inline-block; background: rgba(79,179,232,0.12); border: 1px solid rgba(79,179,232,0.3); color: var(--accent); font-size: 12px; padding: 5px 16px; border-radius: 20px; margin: 4px; }
+
+/* slide 2 agenda */
+.agenda-item { display: flex; gap: 1rem; align-items: flex-start; padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.agenda-num { font-size: 20px; font-weight: 700; color: var(--accent); width: 32px; flex-shrink: 0; line-height: 1; }
+.agenda-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.agenda-desc { font-size: 12px; color: var(--muted); }
+
+/* section divider slide */
+.section-cover { min-height: calc(100vh - 52px); display: flex; align-items: center; justify-content: center; background: var(--navy); margin: -2.5rem -3rem; padding: 4rem 3rem; }
+.section-inner { text-align: center; }
+.section-num { font-size: 72px; font-weight: 300; color: rgba(79,179,232,0.2); line-height: 1; }
+.section-name { font-size: 32px; font-weight: 600; color: #fff; margin: .5rem 0; }
+.section-en { font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; }
 </style>
+</head>
+<body>
 
-<div class="slide">
-  <h2 class="slide-title">Product & Delivery Model: <span>产品与合作模式对比 V1</span></h2>
-
-  <div class="cols">
-    <div class="panel panel-a">
-      <div class="panel-header">方案A | Data Hub</div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">1</div>
-          <div>
-            <div class="section-label">本质定位</div>
-            <div class="section-body">构建集团统一数据平台，整合销售、库存、财务、GTN、主数据等，提供单一可信的数据来源和管理看板。解决数据分散、口径不统一、手工报表多、数据质量差、管理层缺乏实时可视化的问题。</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">2</div>
-          <div style="width:100%">
-            <div class="section-label">成本分析</div>
-            <div class="cost-box">
-              <div class="cost-header"><span>Capex (S$) 业务分析 + 平台实施</span><span>~</span></div>
-              <div class="cost-label-col">Opex per year (S$)</div>
-              <div class="cost-row"><span>计算用量</span><span>~26,000</span></div>
-              <div class="cost-row"><span>存储</span><span>~1,000</span></div>
-              <div class="cost-row"><span>Data Connector</span><span>~26,000</span></div>
-              <div class="cost-row"><span>(Optional) AI Usage</span><span>~25,000</span></div>
-              <div class="cost-row"><span>(Optional) 运维</span><span>~</span></div>
-            </div>
-            <div class="total-row" style="margin-top:6px">
-              <div class="total-label">Total Estimate</div>
-              <div class="total-val">~S$ 78,000</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">3</div>
-          <div>
-            <div class="section-label">实施模式</div>
-            <ul class="bullet-list">
-              <li><strong>平台提供方:</strong> Snowflake, Databricks or MS Fabric</li>
-              <li><strong>SI / 数据工程Vendor:</strong> Infinite Lambda – 负责平台、数据管道、建模、Dashboard对接</li>
-              <li>Data Hub PMO + 托管运维/SI Data Owner负责数据提交与质量</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">4</div>
-          <div>
-            <div class="section-label">代表产品</div>
-            <div class="logos">
-              <span class="logo-chip">❄ Snowflake</span>
-              <span class="logo-chip">◈ Databricks</span>
-              <span class="logo-chip">⚡ MS Fabric</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel panel-b">
-      <div class="panel-header">方案B | EPM</div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">1</div>
-          <div>
-            <div class="section-label">本质定位</div>
-            <div class="section-body">专项预算、预测、合并、管理报表和流程审批的绩效管理平台，提升财务规划与经营分析能力。解决预算/预测效率低、流程不标准、版本混乱、合并复杂、缺乏流程管控的问题。</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">2</div>
-          <div style="width:100%">
-            <div class="section-label">成本分析</div>
-            <div class="cost-box">
-              <div class="cost-header"><span>Capex (S$)</span></div>
-              <div class="cost-row"><span>Project Advisory (业务蓝图、流程设计、Bid Management)</span><span>~</span></div>
-              <div class="cost-row"><span>平台实施</span><span>~</span></div>
-              <div class="cost-label-col">Opex per year (S$)</div>
-              <div class="cost-row"><span>License + 基础设施</span><span>~</span></div>
-              <div class="cost-row"><span>运维 + 持续优化</span><span>~</span></div>
-            </div>
-            <div class="total-row" style="margin-top:6px">
-              <div class="total-label" style="background:#e8edf8;color:#1e3a8a">Total Estimate</div>
-              <div class="total-val" style="background:#d1daf5;color:#1e3a8a">S$</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">3</div>
-          <div>
-            <div class="section-label">实施模式</div>
-            <ul class="bullet-list">
-              <li><strong>Project Advisory:</strong> PwC (业务蓝图、流程设计、系统选择)</li>
-              <li><strong>产品厂商 + 实施商:</strong> 模型配置、审批流、报表与接口</li>
-              <li>Data Hub PMO + Finance Admin + 托管运维/SI Data Owner负责数据提交与质量</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="row-num">
-          <div class="num-badge">4</div>
-          <div>
-            <div class="section-label">代表产品</div>
-            <div class="logos">
-              <span class="logo-chip">W Workday</span>
-              <span class="logo-chip">⬛ Lucanet</span>
-              <span class="logo-chip">〇 OneStream</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<nav>
+  <div class="nav-logo">Data Hub × SSC</div>
+  <div class="nav-slides" id="navSlides"></div>
+  <div class="nav-arrows">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8594;</button>
   </div>
+  <div class="slide-counter" id="slideCounter">1 / 35</div>
+</nav>
 
-  <div class="recommendation">
-    <span class="rec-label">建议</span>
-    Phase 1 若以 Sales、Inventory、Finance、GTN、Master Data 打通为目标，建议优先选择 Data Hub。EPM 更适合作为 Phase 2 后续预算、预测与绩效管理应用层再评估。
+<main id="main">
+
+<!-- SLIDE 1: COVER -->
+<div class="slide active" id="slide-1">
+  <div class="cover-wrap">
+    <div class="cover-inner">
+      <div class="cover-eyebrow">Board Presentation</div>
+      <div class="cover-title">Singapore <span>Data Hub</span> × SSC Initiative</div>
+      <div class="cover-divider"></div>
+      <div class="cover-sub">新加坡作为集团全球运营控制塔，依托 Data Hub 与 SSC<br>实现统一管控、智能决策与持续增长</div>
+      <div>
+        <span class="cover-tag">Data Hub</span>
+        <span class="cover-tag">Shared Service Center</span>
+        <span class="cover-tag">AI Analytics</span>
+      </div>
+    </div>
   </div>
 </div>
+
+<!-- SLIDE 2: AGENDA -->
+<div class="slide" id="slide-2">
+  <div class="slide-meta">Overview</div>
+  <div class="slide-title">Agenda</div>
+  <div class="slide-subtitle">Board Presentation | Singapore Data Hub × SSC Initiative</div>
+  <div class="card" style="max-width:720px">
+    <div class="agenda-item">
+      <div class="agenda-num">01</div>
+      <div><div class="agenda-title">项目总览 / Project Overview</div><div class="agenda-desc">新加坡全球运营控制塔定位，Data Hub + SSC 战略架构</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">02</div>
+      <div><div class="agenda-title">数据架构 / Data Architecture</div><div class="agenda-desc">端到端数据链路、来源系统整合、SSC 共享服务</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">03</div>
+      <div><div class="agenda-title">建设路线图 / Roadmap</div><div class="agenda-desc">Phase 1–3 实施计划（2026.6 – 2027.2）</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">04</div>
+      <div><div class="agenda-title">案例展示 / Case Studies</div><div class="agenda-desc">数据串联、Supply Chain 优化、Monthly Review 自动化</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">05</div>
+      <div><div class="agenda-title">SSC 组建与实施</div><div class="agenda-desc">SSC 定位、服务范围、实施路线与阶段分工</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">06</div>
+      <div><div class="agenda-title">费用与产品方案 / Cost & Delivery Model</div><div class="agenda-desc">技术顾问费用汇总、方案对比（Data Hub vs EPM）</div></div>
+    </div>
+    <div class="agenda-item" style="border-bottom:none">
+      <div class="agenda-num">07</div>
+      <div><div class="agenda-title">附录 / Appendix</div><div class="agenda-desc">Snowflake Opex、ERP 对比、SAP S/4HANA 触发条件、数据穿透分析</div></div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 3: PROJECT OVERVIEW -->
+<div class="slide" id="slide-3">
+  <div class="slide-meta">01 / 项目总览</div>
+  <div class="slide-title">新加坡作为集团全球运营控制塔，依托 Data Hub 与 SSC 实现统一管控、智能决策与持续增长</div>
+  <div class="slide-subtitle">PROJECT OVERVIEW</div>
+  <div class="grid-3" style="margin-bottom:1.2rem">
+    <div class="card card-navy">
+      <div class="pillar-num">01</div>
+      <div class="pillar-label">能力支柱 / PILLAR</div>
+      <div class="pillar-title">数据中心 Data Hub</div>
+      <div class="pillar-sub">数据归集与口径统一</div>
+      <ul class="pillar-list">
+        <li>全球业务数据归集与主数据管理</li>
+        <li>标准化软件、统一口径与归口</li>
+      </ul>
+      <div class="pillar-sub">财务与供应链双控制塔</div>
+      <ul class="pillar-list">
+        <li>管理报表、预算、滚动预测</li>
+        <li>需求、库存、产能与供应计划</li>
+      </ul>
+      <div class="pillar-sub">销售、库存、采购、合规串联</div>
+      <ul class="pillar-list">
+        <li>端到端数据贯通与异常预警</li>
+        <li>合规与风险数据可视化</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <div class="pillar-num">02</div>
+      <div class="pillar-label">能力支柱 / PILLAR</div>
+      <div class="pillar-title">共享服务 Shared Service Center (SSC)</div>
+      <div class="pillar-sub">财务共享支持</div>
+      <ul class="pillar-list">
+        <li>报表处理、资金与结算</li>
+        <li>费用、采购付款与财务分析</li>
+      </ul>
+      <div class="pillar-sub">供应链共享支持</div>
+      <ul class="pillar-list">
+        <li>供应链计划与协同支持</li>
+        <li>采购、订单、库存与物流支持</li>
+      </ul>
+      <div class="pillar-sub">IT & AI 应用、合规与税务</div>
+      <ul class="pillar-list">
+        <li>IT 运维、AI 与自动化应用</li>
+        <li>全球财务、税务合规与审计支持</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--accent2);border-color:var(--accent2)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,50,40,0.6);margin-bottom:.5rem">我们的定位 / POSITIONING</div>
+      <div style="font-size:20px;font-weight:700;color:var(--navy);margin-bottom:.3rem">运营智库</div>
+      <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:.8rem">Control Tower & Center of Excellence</div>
+      <p style="font-size:12px;color:rgba(0,50,40,0.8);line-height:1.6;margin-bottom:1rem">新加坡作为集团全球运营控制塔，依托 Data Hub 与 SSC 形成端到端业务与财务视图，驱动决策、优化运营、沉淀方法论。</p>
+      <div style="display:flex;gap:.5rem;flex-direction:column">
+        <div class="chip chip-navy">决策支持</div>
+        <div class="chip chip-navy">运营优化</div>
+        <div class="chip chip-navy">方法论沉淀</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="background:#f7fafd;border-color:var(--border)">
+    <div class="section-label" style="margin-bottom:.8rem">项目定位摘要</div>
+    <div class="grid-2" style="gap:1.5rem">
+      <div>
+        <p style="font-size:13px;color:var(--text);line-height:1.7;margin-bottom:.8rem">由新加坡牵头建设集团全球 <strong>Data Hub + SSC + AI Analytics</strong> 平台，整合全球销售、库存、生产、采购、供应链、GTN、财务与合规数据，形成集团统一运营视图与智能决策中枢。</p>
+        <div class="section-label">核心建设内容</div>
+        <ul class="blist sm" style="margin-top:.4rem">
+          <li><strong>Data Hub</strong> — 统一归集、标准化并串联全球业务与财务数据</li>
+          <li><strong>SSC</strong> — 集中承接财务处理、供应链支持、报表分析</li>
+          <li><strong>AI Analytics</strong> — 自动报表、异常识别、库存预警及经营分析助手</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label">战略价值</div>
+        <ul class="blist sm" style="margin-top:.4rem">
+          <li>建立全球统一运营视图</li>
+          <li>提升预测、库存、供应链与利润管理能力</li>
+          <li>支撑集团海外业务扩张与新产品上市</li>
+          <li>沉淀集团运营知识库与标准流程</li>
+          <li>打造新加坡区域总部与全球运营控制塔能力</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 4: TARGET OPERATING MODEL -->
+<div class="slide" id="slide-4">
+  <div class="slide-meta">01 / 目标运营模式</div>
+  <div class="slide-title">目标运营模式 / Target Operating Model</div>
+  <div class="slide-subtitle">Data Hub & SSC 连接各方输入，提供可信数据与洞察，驱动业务与管理决策</div>
+  <div class="grid-4" style="margin-bottom:1rem;align-items:start">
+    <div>
+      <div class="card card-navy" style="margin-bottom:.6rem">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:.5rem">1. 输入方</div>
+        <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:.8rem">业务团队</div>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:.3rem">Finance Team 财务团队</div>
+        <ul class="blist sm white"><li>预算管理</li><li>财务原始数据</li><li>本地财务合规要求</li><li>月度对账反馈</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">Commercial Team 销售团队</div>
+        <ul class="blist sm white"><li>3 Cases Rolling Budget</li><li>销售预测、客户/产品/GTN 反馈</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">Production Team 生产团队</div>
+        <ul class="blist sm white"><li>Budget / COGS / TP / BOM</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">Supply Chain Team 供应链团队</div>
+        <ul class="blist sm white"><li>产品、客户、供应商主数据</li><li>API – WIP – FG 产品层级管理</li><li>各阶段 Lead time / 有效性</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:.6rem;background:#f7fafd">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem">2. 来源系统</div>
+        <div class="section-label">内部系统</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem"><li>ERP: SAP / 用友 / Dynamics BC</li><li>WMS: 仓储与库存数据</li><li>3PL: 物流与仓储数据</li></ul>
+        <div class="section-label">外部数据</div>
+        <ul class="blist sm" style="margin:.3rem 0"><li>市场信息数据</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-blue">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:.5rem">3. 核心平台</div>
+        <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:.8rem">Data Hub</div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.5px">数据归集与维护</div>
+        <ul class="blist sm white">
+          <li>主数据 / Mapping 与关键参数维护</li>
+          <li>Global 产品 / 客户 / 供应商主数据</li>
+          <li>NDC / 物料号 / SKU Mapping</li>
+          <li>API → WIP → FG 产品层级关系</li>
+          <li>Lead Time / 效期</li>
+        </ul>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);margin:.6rem 0 .3rem;text-transform:uppercase;letter-spacing:.5px">报表整合与分析输出</div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);margin:.6rem 0 .3rem;text-transform:uppercase;letter-spacing:.5px">SSC 流程执行与服务支持</div>
+        <div style="margin-top:.5rem;padding:.5rem;background:rgba(0,194,168,0.15);border-radius:6px;font-size:11px;color:var(--accent2);font-weight:600">Shared Service Center (SSC)</div>
+      </div>
+    </div>
+    <div>
+      <div class="card card-navy">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:.5rem">4. 输出方</div>
+        <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:.8rem">管理层及业务团队</div>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:.3rem">HQ Management 总部管理层</div>
+        <ul class="blist sm white"><li>Group Management Report</li><li>Monthly Review with Risk Notice</li><li>Management Dashboard</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">MH & Evumed Management</div>
+        <ul class="blist sm white"><li>区域经营分析</li><li>库存风险预判</li><li>Management Dashboard</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">Supply Chain Team</div>
+        <ul class="blist sm white"><li>Supply Chain Dashboard</li><li>Demand Plan / API Procurement Plan</li><li>Inventory Risk / Coverage Notice</li></ul>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin:.5rem 0 .3rem">Commercial Team 销售团队</div>
+        <ul class="blist sm white"><li>Operating Analysis</li><li>Product / Client / GTN / Margin 分析</li><li>Risk Notice</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 5: DATA ARCHITECTURE -->
+<div class="slide" id="slide-5">
+  <div class="slide-meta">02 / 数据架构</div>
+  <div class="slide-title">以新加坡为枢纽汇聚全球数据，奠定集团一体化运营与智能决策的基础</div>
+  <div class="slide-subtitle">数据架构 / DATA ARCHITECTURE</div>
+  <div class="flow-row" style="margin-bottom:1rem;align-items:stretch">
+    <div class="flow-box card" style="background:#f7fafd">
+      <div class="section-label">01 本地数据源</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:.6rem">Local Data Sources | 各地实体业务系统与外部数据</div>
+      <div class="grid-2" style="gap:.4rem">
+        <div style="background:var(--navy);border-radius:6px;padding:.5rem .6rem;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--accent)">CN 中国</div><div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px">成本/税务/生产<br>SAP B1</div></div>
+        <div style="background:var(--navy);border-radius:6px;padding:.5rem .6rem;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--accent)">US 美国</div><div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px">Sales/Channel/Finance<br>SAP B1</div></div>
+        <div style="background:var(--navy);border-radius:6px;padding:.5rem .6rem;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--accent)">SG 新加坡</div><div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px">Finance/Regional<br>Dynamics 365</div></div>
+        <div style="background:var(--navy);border-radius:6px;padding:.5rem .6rem;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--accent)">EU 欧洲</div><div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px">Multi-VAT/Compliance</div></div>
+        <div style="background:rgba(79,179,232,0.1);border:1px solid rgba(79,179,232,0.2);border-radius:6px;padding:.5rem .6rem;text-align:center;grid-column:span 2"><div style="font-size:11px;font-weight:700;color:var(--blue)">EXTERNAL 外部</div><div style="font-size:10px;color:var(--muted);margin-top:2px">市场数据 / 汇率 / 供应商</div></div>
+      </div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box card card-navy">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:.3rem">02</div>
+      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:.3rem">数据集成</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:.8rem">Integration | 数据链接、ETL处理、清洗、标准化与口径统一</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box card card-blue">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:.3rem">03</div>
+      <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:.3rem">Data Hub 数据底座</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-bottom:.8rem">Single Source of Truth | 标准化数据、建立数据模型、分析、权限分级</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box card" style="background:var(--accent2);border-color:var(--accent2)">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(0,50,40,0.5);margin-bottom:.3rem">04</div>
+      <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.3rem">Control Tower</div>
+      <div style="font-size:11px;color:rgba(0,50,40,0.7);">Dashboard & Reporting, KPI Tracing, Rolling Forecast, Inventory & Alerts</div>
+    </div>
+  </div>
+  <div class="card card-navy">
+    <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:.8rem">贯穿全链路 END-TO-END SUPPORT — SSC 共享服务 / Shared Service Center</div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+      <div class="chip chip-accent">财务共享服务 Finance Shared Services</div>
+      <div class="chip chip-accent">公司间对账 Intercompany Reconciliation</div>
+      <div class="chip chip-accent">库存支持 Inventory Support</div>
+      <div class="chip chip-accent">GTN 与返利支持 GTN & Rebate Support</div>
+      <div class="chip chip-accent">税务与合规支持 Tax & Compliance Support</div>
+      <div class="chip chip-accent">自动化与流程支持 RPA & Automation Support</div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 6: ROADMAP -->
+<div class="slide" id="slide-6">
+  <div class="slide-meta">03 / 建设路线图</div>
+  <div class="slide-title">Data Hub 搭建路线图</div>
+  <div class="slide-subtitle">建设路线图 / ROADMAP</div>
+  <div class="grid-3" style="margin-bottom:1rem">
+    <div>
+      <div class="phase-pill">Phase 1 — 2026.6 – 2026.8</div>
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.4rem">需求与方案对齐 / Alignment & Blueprint</div>
+        <div class="section-label" style="margin-top:.6rem">内部团队工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>梳理销售→成本→原料、API→在产品→产成品数据链路</li>
+          <li>确认管理报表合并逻辑、Monthly Review指标和模板</li>
+          <li>梳理供应链数字化方案与关键自动化场景</li>
+          <li>完成核心流程SOP与RACI分工设计</li>
+        </ul>
+        <div class="section-label">技术顾问工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>评估数据接口可行性与系统架构</li>
+          <li>设计云方案、数据接入方式和主数据Mapping思路</li>
+          <li>提出实施路径、技术风险和优先级建议</li>
+        </ul>
+        <div class="section-label">目标与成果</div>
+        <ul class="blist sm" style="margin:.3rem 0">
+          <li>管理报表/Monthly Review模板</li>
+          <li>供应链数字化方案</li>
+          <li>SOP与RACI分工</li>
+          <li>云方案与技术路线</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="phase-pill p2">Phase 2 — 2026.9 – 2026.11</div>
+      <div class="card" style="border-top:3px solid var(--blue-light)">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.4rem">平台与模型开发 / Build</div>
+        <div class="section-label" style="margin-top:.6rem">内部团队工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>确认数据Owner、更新频率、权限和数据质量规则</li>
+          <li>细化UAT用例与业务验收标准</li>
+          <li>组织业务测试与培训准备</li>
+        </ul>
+        <div class="section-label">技术顾问工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>搭建Data Hub基础平台与数据模型</li>
+          <li>开发数据接口、校验规则和Dashboard原型</li>
+          <li>配置权限、日志、报表输出和预警规则</li>
+        </ul>
+        <div class="section-label">目标与成果</div>
+        <ul class="blist sm" style="margin:.3rem 0">
+          <li>Data Hub基础平台与数据模型</li>
+          <li>数据接口与校验规则</li>
+          <li>Dashboard/报表原型</li>
+          <li>UAT用例与培训材料</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="phase-pill p3">Phase 3 — 2026.12 – 2027.2</div>
+      <div class="card" style="border-top:3px solid var(--accent2)">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.4rem">上线与试运行 / Go-live & Mobilize</div>
+        <div class="section-label" style="margin-top:.6rem">内部团队工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>开展UAT、试运行和业务问题修正</li>
+          <li>验证管理报表、Monthly Review和供应链分析输出</li>
+          <li>建立SSC流程运行和责任切换机制</li>
+        </ul>
+        <div class="section-label">技术顾问工作</div>
+        <ul class="blist sm" style="margin:.3rem 0 .6rem">
+          <li>提供上线支持、缺陷修复和性能优化</li>
+          <li>调优报表、预警、接口和数据处理逻辑</li>
+          <li>完成培训、运维交接和文档沉淀</li>
+        </ul>
+        <div class="section-label">目标与成果</div>
+        <ul class="blist sm" style="margin:.3rem 0">
+          <li>财务控制模块上线</li>
+          <li>供应链模块上线</li>
+          <li>初版Control Tower/Dashboard</li>
+          <li>Monthly Review自动化输出</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDES 7, 8: Section dividers (visual-only in PPTX) -->
+<div class="slide" id="slide-7">
+  <div class="section-cover">
+    <div class="section-inner">
+      <div class="section-num">04</div>
+      <div class="section-name">数据归集与输出框架</div>
+      <div class="section-en">Data Collection & Output Framework</div>
+    </div>
+  </div>
+</div>
+<div class="slide" id="slide-8">
+  <div class="section-cover">
+    <div class="section-inner">
+      <div class="section-num">Phase 1</div>
+      <div class="section-name">0–3个月实施细节</div>
+      <div class="section-en">Phase 1 | 0–3 Month Implementation Detail</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: BENEFITS -->
+<div class="slide" id="slide-9">
+  <div class="slide-meta">04 / 效益</div>
+  <div class="slide-title">Benefits of Data Centre and SSC</div>
+  <div class="slide-subtitle">Board Presentation | Singapore Data Hub × SSC Initiative</div>
+  <div class="card" style="max-width:680px">
+    <div style="font-size:15px;font-weight:600;color:var(--navy);margin-bottom:1rem">1. Upgrade automation for higher efficiency and deliver customized data outputs</div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7">This slide contains detailed visual content from the original deck. Key theme: leveraging Data Hub and SSC to automate manual processes, standardize outputs, and deliver management-ready analytics across the group.</p>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 10: CASE - DATA LINKAGE -->
+<div class="slide" id="slide-10">
+  <div class="slide-meta">04 / 案例</div>
+  <div class="slide-title">Case: 解决数据串联问题</div>
+  <div class="slide-subtitle">搭建数据Hub的基础工作需要对数据进行口径统一，确保数据在各个主体之间是可准确链接或者转换的</div>
+  <div class="grid-2" style="margin-bottom:1rem;align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="section-label">可能涉及的几个方面</div>
+        <div style="display:flex;gap:.5rem;margin:.5rem 0 1rem;flex-wrap:wrap">
+          <span class="chip">药品编号</span><span class="chip">供应商编号</span><span class="chip">客户编号</span>
+        </div>
+        <hr class="divider">
+        <div style="font-size:13px;font-weight:600;color:var(--red);margin-bottom:.5rem">⚠ 数据口径不统一</div>
+        <p style="font-size:13px;color:var(--text);line-height:1.6;margin-bottom:.8rem">药品在不同企业间采用不同的编号体系，Evumed 编号体系尚未确定。药品编号在 MH、NKF/Kindos ERP系统中采用不同编号。财务部门在进行财务合同时需要手工匹配，工作效率低，不利于集团口径汇总分析。</p>
+        <div style="font-size:13px;font-weight:600;color:var(--red);margin-bottom:.5rem">⚠ 数据断层</div>
+        <p style="font-size:13px;color:var(--text);line-height:1.6">MH端销售数据无法直接串联至NKF/Kindos端对应销售的成本。由于MH SAP销售数据未与存货Lot实现链接，财务部门需要手动模拟对应的Lot号，手工处理量大，准确性低。</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="background:var(--accent2);border-color:var(--accent2)">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.8rem">✓ 解决方案</div>
+        <p style="font-size:13px;color:rgba(0,50,40,0.8);line-height:1.6">数据清理是基础工作，不只支持了数据Hub搭建，同时解决了数据间的串联问题。</p>
+        <ul class="blist sm" style="margin-top:.8rem">
+          <li style="color:rgba(0,50,40,0.8)">建立全局统一的 NDC / 物料号 / SKU Mapping</li>
+          <li style="color:rgba(0,50,40,0.8)">打通 API → WIP → FG 产品层级关系</li>
+          <li style="color:rgba(0,50,40,0.8)">实现销售数据与成本数据的自动串联</li>
+          <li style="color:rgba(0,50,40,0.8)">减少财务部门手工工作量，提升准确性</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDES 11, 12: Supply Chain Cases (visual-heavy) -->
+<div class="slide" id="slide-11">
+  <div class="slide-meta">04 / 案例</div>
+  <div class="slide-title">Case | 基于 Data Hub 优化 Supply Chain 流程 (1/2)</div>
+  <div class="slide-subtitle">Data Hub 能动的设计制动计划以配合业务需求</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页包含 Data Hub 支持下的供应链流程优化案例，涵盖 Forecast → API → WIP → FG 阶段数据整合，以及 Supply Demand Gap 的自动监控与预警机制。详细流程图见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+<div class="slide" id="slide-12">
+  <div class="slide-meta">04 / 案例</div>
+  <div class="slide-title">Case | 基于 Data Hub 优化 Supply Chain 流程 (2/2)</div>
+  <div class="slide-subtitle">分析运营、三阶段，报告提前准备 Lead Time、库存与产能指标系统</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为供应链优化案例第二部分，涵盖产品量价分析（产品量价分析 QP）、供应商 / 采购 / 成本分析，以及 SAP 系统相关数据处理流程。详细流程图见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 13: Case Study Monthly Review placeholder -->
+<div class="slide" id="slide-13">
+  <div class="slide-meta">04 / 案例</div>
+  <div class="slide-title">Case Study – Monthly Review</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">月度经营回顾案例页（以图表为主），详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 14: Monthly Review Automation -->
+<div class="slide" id="slide-14">
+  <div class="slide-meta">04 / 案例</div>
+  <div class="slide-title">Case | Monthly Review 输出报表自动化</div>
+  <div class="slide-subtitle">Monthly Review Reporting Automation</div>
+  <div class="grid-4" style="margin-bottom:1rem;align-items:start">
+    <div class="card" style="background:#f7fafd">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:.4rem">A. 业务难点</div>
+      <ul class="blist sm">
+        <li>SAP/ERP 数据分散，多系统手工汇总</li>
+        <li>报表格式不统一，版本混乱</li>
+        <li>Budget vs Actual 对比耗时</li>
+        <li>财务合并逻辑复杂，跨主体对账难</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:.4rem">B. Data Hub 作用</div>
+      <ul class="blist sm white">
+        <li>统一归集 ERP / WMS / 财务系统数据</li>
+        <li>标准化 P&L、Budget vs Forecast 结构</li>
+        <li>自动生成 SSC Monthly Review 报表</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-bottom:.4rem">C. SSC 职能</div>
+      <ul class="blist sm white">
+        <li>Monthly Review 自动化报表产出</li>
+        <li>Forecast vs Actuals 差异追踪</li>
+        <li>Product Performance Review</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--accent2);border-color:var(--accent2)">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(0,50,40,0.5);margin-bottom:.4rem">D. 逐步推进</div>
+      <ul class="blist sm">
+        <li style="color:rgba(0,50,40,0.8)">逐步引入 AI 异常识别与预警</li>
+        <li style="color:rgba(0,50,40,0.8)">Dashboard 自动推送至管理层</li>
+        <li style="color:rgba(0,50,40,0.8)">月度报表一键生成，零手工干预</li>
+      </ul>
+    </div>
+  </div>
+  <div class="arrow-banner"><span class="arr">→</span> 目标：用"一套口径、一套数据、一键出报表"的机制取代当前的多系统手工汇总流程，人工工作量减少 60%+</div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 15: SSC section cover -->
+<div class="slide" id="slide-15">
+  <div class="section-cover">
+    <div class="section-inner">
+      <div class="section-num">05</div>
+      <div class="section-name">SSC 组建及实施细节</div>
+      <div class="section-en">SSC Formation & Implementation Detail</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: SSC 定位与建设目标 -->
+<div class="slide" id="slide-16">
+  <div class="slide-meta">05 / SSC</div>
+  <div class="slide-title">SSC 定位与建设目标</div>
+  <div class="slide-subtitle">Shared Service Center Positioning & Objectives</div>
+  <div class="grid-2" style="margin-bottom:1rem;align-items:start">
+    <div>
+      <div class="card card-navy" style="margin-bottom:.8rem">
+        <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:.6rem">SSC 定位</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6">自动智能化执行常规财务与业务支持工作，对外提供高质量、标准化、跨国界服务，打造一站式、数据驱动、智能化的全球运营支持中心。</p>
+      </div>
+      <div class="card" style="background:#f7fafd">
+        <div class="section-label" style="margin-bottom:.6rem">建设目标</div>
+        <div class="grid-2" style="gap:.6rem">
+          <div style="background:var(--tag-bg);border-radius:8px;padding:.6rem;font-size:12px">
+            <div style="font-weight:600;color:var(--navy);margin-bottom:.2rem">流程标准化</div>
+            <div style="color:var(--muted)">统一 API、GL、Clear Account、IC 跨主体流程</div>
+          </div>
+          <div style="background:var(--tag-bg);border-radius:8px;padding:.6rem;font-size:12px">
+            <div style="font-weight:600;color:var(--navy);margin-bottom:.2rem">基于数字方式</div>
+            <div style="color:var(--muted)">Management Reporting、Dashboard</div>
+          </div>
+          <div style="background:var(--tag-bg);border-radius:8px;padding:.6rem;font-size:12px">
+            <div style="font-weight:600;color:var(--navy);margin-bottom:.2rem">数据质量把控</div>
+            <div style="color:var(--muted)">确保数据一致性与可信度</div>
+          </div>
+          <div style="background:var(--tag-bg);border-radius:8px;padding:.6rem;font-size:12px">
+            <div style="font-weight:600;color:var(--navy);margin-bottom:.2rem">内部合规审计</div>
+            <div style="color:var(--muted)">合规、税务、审计支持</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-top:3px solid var(--accent2)">
+        <div class="section-label" style="margin-bottom:.6rem">SSC 服务价值</div>
+        <ul class="blist" style="margin-bottom:.8rem">
+          <li>跨月收到整合一致</li>
+          <li>及时月结与关联</li>
+          <li>数据汇总与分析</li>
+          <li>保证信息质量</li>
+          <li>高效协同处理</li>
+          <li>标准化区域协同</li>
+        </ul>
+        <div class="arrow-banner" style="font-size:12px"><span class="arr">✓</span> SSC 不是单纯的财务共享中心，而是连通服务、供应、财务与管理分析的共享服务平台。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 17: SSC 服务范围 -->
+<div class="slide" id="slide-17">
+  <div class="slide-meta">05 / SSC</div>
+  <div class="slide-title">SSC 服务范围</div>
+  <div class="slide-subtitle">新加坡 SSC 统一承接全球各主体入账支持、共享业务服务与分析决策支持</div>
+  <div class="grid-3" style="margin-bottom:1rem">
+    <div class="card" style="background:#f0f6ff;border-color:#c5d8f5">
+      <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:.6rem">入账支持实务</div>
+      <ul class="blist sm">
+        <li>AP / AR / GL 处理</li>
+        <li>公司间对账 Intercompany</li>
+        <li>月度结账支持</li>
+        <li>凭证与发票处理</li>
+        <li>SOP Workflow 维护</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:.6rem">共享支持实务</div>
+      <ul class="blist sm white">
+        <li>GTN / 返利核算支持</li>
+        <li>库存协同与核对</li>
+        <li>采购付款核对</li>
+        <li>费用报销处理</li>
+        <li>税务与合规支持</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--accent2);border-color:var(--accent2)">
+      <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:.6rem">分析决策支持</div>
+      <ul class="blist sm">
+        <li style="color:rgba(0,50,40,0.8)">管理报表 / Monthly Review 产出</li>
+        <li style="color:rgba(0,50,40,0.8)">Budget vs Forecast 分析</li>
+        <li style="color:rgba(0,50,40,0.8)">供应链 Dashboard 支持</li>
+        <li style="color:rgba(0,50,40,0.8)">RPA & 自动化应用</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="background:#f7fafd">
+    <div style="display:flex;align-items:center;gap:1rem;font-size:13px;color:var(--muted)">
+      <span>SSC 服务范围</span><span>→</span>
+      <span class="chip">一套口径</span><span class="chip">一套数据</span><span class="chip">一键出报表</span>
+      <span>→</span><span class="chip chip-accent">全球统一管控</span>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 18: SSC 实施路线图 -->
+<div class="slide" id="slide-18">
+  <div class="slide-meta">05 / SSC</div>
+  <div class="slide-title">SSC 实施路线图：从第三方记账过渡到 SG SSC 集中运营</div>
+  <div class="slide-subtitle">SOTB → Data Hub → SG SSC 实现数字化与共享化，通过 Vendor / SG Evumed / EU Finance，逐步过渡到 SG SSC</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 SSC 组建实施路线图（主要为流程图），详细内容见原始 PPTX 文件。核心内容涵盖从各地第三方记账机构，逐步迁移至 SG SSC 集中运营的分阶段路径。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 19: SSC Case - Europe PO-to-Invoice -->
+<div class="slide" id="slide-19">
+  <div class="slide-meta">05 / 案例</div>
+  <div class="slide-title">Case | SSC 效能与成本节约 – Europe 端到端自动化 (PO-to-Invoice + AR)</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页展示 SSC 在欧洲业务中实现的 PO-to-Invoice 与 AR 全流程自动化案例，涵盖效率提升、成本节约的量化分析，以及与 Data Hub 的协同效果。详细图表见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 20: AI Processing -->
+<div class="slide" id="slide-20">
+  <div class="slide-meta">05 / AI 应用</div>
+  <div class="slide-title">AI交处理 (Document AI) – 功能与插件总览</div>
+  <div class="slide-subtitle">SAP B1：AI Agent 根据消耗Token收费 — AI in diff app has diff performance</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页展示 AI 文档处理模块的功能架构，包括与 SAP、WMS、ERP 的集成方式，以及不同应用场景下的 AI 性能对比。详细流程图见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 21: SSC & Data Hub Implementation Roadmap -->
+<div class="slide" id="slide-21">
+  <div class="slide-meta">05 / 实施路线</div>
+  <div class="slide-title">SSC与Data Hub建设实施路线图 (0-9月)</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 SSC 与 Data Hub 联合建设的详细实施甘特图（0–9月），涵盖三个阶段的并行工作流、各阶段里程碑，以及具体行动项。详细图表见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 22: Phase 1 Scope -->
+<div class="slide" id="slide-22">
+  <div class="slide-meta">06 / 阶段范围</div>
+  <div class="slide-title">第一阶段范围固定义 (0-9月)</div>
+  <div class="slide-subtitle">Phase 1: Scope Definition — Finance & Supply Chain Only</div>
+  <div class="grid-2" style="margin-bottom:1rem;align-items:start">
+    <div class="card" style="border-top:3px solid var(--blue)">
+      <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:.6rem">✓ 第一阶段 In Scope</div>
+      <ul class="blist sm">
+        <li>Sales 销售数据整合</li>
+        <li>Inventory 库存管理</li>
+        <li>Finance 财务模块</li>
+        <li>GTN（贸易净收入）</li>
+        <li>Master Data 主数据管理</li>
+        <li>Dashboard & Reporting 原型</li>
+        <li>Data Hub 基础平台</li>
+        <li>SSC Process 流程标准化</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--red)">
+      <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:.6rem">✗ 不纳入一阶段 (Out of Scope)</div>
+      <ul class="blist sm">
+        <li>完整 ERP 替换 / Regulatory change</li>
+        <li>全量 AI 预测模块</li>
+        <li>Data Hub Transformation</li>
+        <li>全球范围 SSC 扩张</li>
+        <li>完整 EPM 实施</li>
+      </ul>
+    </div>
+  </div>
+  <div class="arrow-banner"><span class="arr">→</span> 一步步定义一致、失去 Finance + Supply Chain 核心路径和逻辑、可信化、可分析</div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 23: Phase 1 Data Standardization -->
+<div class="slide" id="slide-23">
+  <div class="slide-meta">06 / 阶段一</div>
+  <div class="slide-title">第一阶段：基础数据准备与标准化 (0–3月)</div>
+  <div class="slide-subtitle">Phase 1: Foundational Data Preparation & Standardization</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为阶段一基础数据准备工作的详细分解，涵盖 Data Hub 建设前置条件（主数据清理、口径统一、数据接口评估）与具体责任分工。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 24: Phase 1 RACI -->
+<div class="slide" id="slide-24">
+  <div class="slide-meta">06 / 阶段一</div>
+  <div class="slide-title">第一阶段分工与治理机制</div>
+  <div class="slide-subtitle">Phase 1: RACI & Governance</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为阶段一 RACI 责任矩阵与治理机制，涵盖 HQ 管理层、SG 团队、各业务公司及 IT/Vendor 顾问团队的职责分工。详细图表见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 25: Phase 2 -->
+<div class="slide" id="slide-25">
+  <div class="slide-meta">06 / 阶段二</div>
+  <div class="slide-title">第二阶段 | 平台搭建与试运行 (4–6月)</div>
+  <div class="slide-subtitle">Phase 2: Platform Build & Pilot Run (4–6 Months)</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为阶段二平台搭建与试运行的详细工作分解，涵盖 Data Hub 平台开发、Dashboard 原型、数据接口测试，以及 SSC 试运行准备工作。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 26: Phase 3 -->
+<div class="slide" id="slide-26">
+  <div class="slide-meta">06 / 阶段三</div>
+  <div class="slide-title">第三阶段 | 正式上线与管理应用 (7–9月)</div>
+  <div class="slide-subtitle">Phase 3: Go-live & Management Application (7–9 Months)</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为阶段三正式上线与管理应用阶段的工作内容，涵盖 Control Tower 全面上线、Monthly Review 自动化交付，以及 SSC 正式运营机制建立。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 27: COST SUMMARY -->
+<div class="slide" id="slide-27">
+  <div class="slide-meta">07 / 费用汇总</div>
+  <div class="slide-title">Technical Consultant & Platform Fee Summary</div>
+  <div class="slide-subtitle">Currency/Unit: Thousand SGD</div>
+  <div class="grid-2" style="align-items:start;margin-bottom:1rem">
+    <div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Section</th><th>Infinite Lambda</th><th>PwC</th><th>Snowflake</th><th>EPM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Advisory</td><td>200</td><td>1,020</td><td>—</td><td>—</td></tr>
+          <tr><td>Implementation</td><td>198</td><td>413</td><td>—</td><td>—</td></tr>
+          <tr><td>Testing & Go-live</td><td>151</td><td>177</td><td>—</td><td>—</td></tr>
+          <tr><td>License & OPEX</td><td>—</td><td>—</td><td>174</td><td>215</td></tr>
+          <tr><td>Support</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr class="total"><td><strong>Total</strong></td><td><strong>549</strong></td><td><strong>1,610</strong></td><td><strong>174</strong></td><td><strong>215</strong></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:var(--muted);margin-top:.5rem">Technical Consultant fees | Platform fees per annum</div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:.8rem">Summary — Three Scenarios</div>
+      <div class="card" style="margin-bottom:.6rem;border-left:4px solid var(--accent2)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px">① Infinite Lambda + Snowflake</div><div style="font-size:11px;color:var(--muted)">Most cost-efficient option</div></div>
+          <div style="font-size:20px;font-weight:700;color:var(--navy)">723K <span style="font-size:13px;font-weight:400">SGD</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:.6rem;border-left:4px solid var(--blue)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px">② PwC + Snowflake</div><div style="font-size:11px;color:var(--muted)">Advisory-led, Snowflake platform</div></div>
+          <div style="font-size:20px;font-weight:700;color:var(--navy)">1,784K <span style="font-size:13px;font-weight:400">SGD</span></div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--gold)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px">③ PwC + EPM</div><div style="font-size:11px;color:var(--muted)">Full EPM with advisory</div></div>
+          <div style="font-size:20px;font-weight:700;color:var(--navy)">1,825K <span style="font-size:13px;font-weight:400">SGD</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 28: PRODUCT & DELIVERY MODEL -->
+<div class="slide" id="slide-28">
+  <div class="slide-meta">07 / 产品方案对比</div>
+  <div class="slide-title">Product & Delivery Model：产品与合作模式对比 V1</div>
+  <div class="grid-2" style="margin-bottom:1rem;align-items:start">
+    <!-- Panel A -->
+    <div class="card card-navy">
+      <div style="text-align:center;font-size:15px;font-weight:600;color:var(--accent);padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:.8rem">方案A | Data Hub</div>
+      <div class="num-row">
+        <div class="num-badge">1</div>
+        <div>
+          <div class="num-title">本质定位</div>
+          <p style="font-size:12px;color:rgba(255,255,255,0.75);line-height:1.6">构建集团统一数据平台，整合销售、库存、财务、GTN、主数据等，提供单一可信的数据来源和管理看板。解决数据分散、口径不统一、手工报表多、数据质量差、管理层缺乏实时可视化的问题。</p>
+        </div>
+      </div>
+      <div class="num-row">
+        <div class="num-badge">2</div>
+        <div style="width:100%">
+          <div class="num-title">成本分析</div>
+          <div class="cost-section">
+            <div class="cost-header"><span>Capex (S$) 业务分析 + 平台实施</span><span>~</span></div>
+            <div class="cost-label-side">Opex per year (S$)</div>
+            <div class="cost-row-item"><span>计算用量</span><span>~26,000</span></div>
+            <div class="cost-row-item"><span>存储</span><span>~1,000</span></div>
+            <div class="cost-row-item"><span>Data Connector</span><span>~26,000</span></div>
+            <div class="cost-row-item"><span>(Optional) AI Usage</span><span>~25,000</span></div>
+            <div class="cost-row-item"><span>(Optional) 运维</span><span>~</span></div>
+          </div>
+          <div class="cost-total" style="margin-top:6px">
+            <div class="cost-total-label">Total Estimate</div>
+            <div class="cost-total-val">~S$ 78,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="num-row">
+        <div class="num-badge">3</div>
+        <div>
+          <div class="num-title">实施模式</div>
+          <ul class="blist sm white">
+            <li><strong style="color:#fff">平台提供方:</strong> Snowflake, Databricks or MS Fabric</li>
+            <li><strong style="color:#fff">SI / 数据工程 Vendor:</strong> Infinite Lambda – 负责平台、数据管道、建模、Dashboard对接</li>
+            <li>Data Hub PMO + 托管运维/SI Data Owner负责数据提交与质量</li>
+          </ul>
+        </div>
+      </div>
+      <div class="num-row" style="border-bottom:none">
+        <div class="num-badge">4</div>
+        <div>
+          <div class="num-title">代表产品</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem">
+            <span class="chip chip-accent">❄ Snowflake</span>
+            <span class="chip chip-accent">◈ Databricks</span>
+            <span class="chip chip-accent">⚡ MS Fabric</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Panel B -->
+    <div class="card">
+      <div style="text-align:center;font-size:15px;font-weight:600;color:var(--navy);padding-bottom:.8rem;border-bottom:1px solid var(--border);margin-bottom:.8rem">方案B | EPM</div>
+      <div class="num-row">
+        <div class="num-badge light">1</div>
+        <div>
+          <div class="num-title">本质定位</div>
+          <p style="font-size:12px;color:var(--text);line-height:1.6">专项预算、预测、合并、管理报表和流程审批的绩效管理平台，提升财务规划与经营分析能力。解决预算/预测效率低、流程不标准、版本混乱、合并复杂、缺乏流程管控的问题。</p>
+        </div>
+      </div>
+      <div class="num-row">
+        <div class="num-badge light">2</div>
+        <div style="width:100%">
+          <div class="num-title">成本分析</div>
+          <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:.5rem">
+            <div style="background:var(--tag-bg);padding:6px 12px;font-size:11px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between"><span>Capex (S$)</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 12px;font-size:12px;color:var(--text);border-top:1px solid var(--border)"><span>Project Advisory (业务蓝图、流程设计、Bid Mgmt)</span><span>~</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 12px;font-size:12px;color:var(--text);border-top:1px solid var(--border)"><span>平台实施</span><span>~</span></div>
+            <div style="background:var(--tag-bg);padding:4px 12px;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;border-top:1px solid var(--border)">Opex per year (S$)</div>
+            <div style="display:flex;justify-content:space-between;padding:5px 12px;font-size:12px;color:var(--text);border-top:1px solid var(--border)"><span>License + 基础设施</span><span>~</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 12px;font-size:12px;color:var(--text);border-top:1px solid var(--border)"><span>运维 + 持续优化</span><span>~</span></div>
+          </div>
+          <div style="display:flex;gap:0;margin-top:6px">
+            <div style="background:var(--tag-bg);padding:8px 14px;font-size:12px;font-weight:600;color:var(--navy);border-radius:6px 0 0 6px;flex:1">Total Estimate</div>
+            <div style="background:#d1daf5;padding:8px 14px;font-size:12px;font-weight:600;color:var(--navy);border-radius:0 6px 6px 0">S$ — Pending EPM 方案</div>
+          </div>
+        </div>
+      </div>
+      <div class="num-row">
+        <div class="num-badge light">3</div>
+        <div>
+          <div class="num-title">实施模式</div>
+          <ul class="blist sm">
+            <li><strong>Project Advisory:</strong> PwC (业务蓝图、流程设计、系统选择)</li>
+            <li><strong>产品厂商 + 实施商:</strong> 模型配置、审批流、报表与接口</li>
+            <li>Data Hub PMO + Finance Admin + 托管运维/SI Data Owner负责数据提交与质量</li>
+          </ul>
+        </div>
+      </div>
+      <div class="num-row" style="border-bottom:none">
+        <div class="num-badge light">4</div>
+        <div>
+          <div class="num-title">代表产品</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem">
+            <span class="chip">W Workday</span>
+            <span class="chip">⬛ Lucanet</span>
+            <span class="chip">〇 OneStream</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rec-bar"><strong>建议：</strong> Phase 1 若以 Sales、Inventory、Finance、GTN、Master Data 打通为目标，建议优先选择 Data Hub。EPM 更适合作为 Phase 2 后续预算、预测与绩效管理应用层再评估。</div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 29: 附录 -->
+<div class="slide" id="slide-29">
+  <div class="section-cover">
+    <div class="section-inner">
+      <div class="section-num">附录</div>
+      <div class="section-name">Appendix</div>
+      <div class="section-en">Supporting Materials & Reference Slides</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 30: PwC EPM -->
+<div class="slide" id="slide-30">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">PwC EPM 资料要点及对 Data Hub 项目的启示</div>
+  <div class="slide-subtitle">本页为Supporting</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 PwC EPM 方案要点摘录，涵盖 EPM 平台功能对比、实施方法论、与 Data Hub 项目的协同路径，以及 PwC 在集团项目中的角色定位。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 31: Snowflake Opex -->
+<div class="slide" id="slide-31">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">Snowflake Baseline Opex Analysis</div>
+  <div class="slide-subtitle">本页为Supporting — Snowflake Calculator 建议输入（初步测算）</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 Snowflake 平台年度运营成本（Opex）的初步测算，涵盖计算用量、存储、Data Connector、AI 用量等费用项。参考链接：Snowflake Cost Calculator。详细测算表见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 32: ERP Platform -->
+<div class="slide" id="slide-32">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">ERP系统全景：功能供给 + 对比分析 + AI融入与技术平台</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 ERP 系统全景对比分析，涵盖各主流 ERP（SAP, Dynamics, 用友, Kingdee 等）的功能供给矩阵、AI 融入程度，以及技术平台适配建议。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 33: Global ERP Comparison -->
+<div class="slide" id="slide-33">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">Global ERP System Comparison</div>
+  <div class="slide-subtitle">本页为Supporting</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为全球主流 ERP 系统横向对比，涵盖 SAP S/4HANA、Oracle NetSuite、Microsoft Dynamics、用友 U9C 等系统的功能、适用规模、本地化支持与迁移成本对比。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 34: SAP S/4HANA -->
+<div class="slide" id="slide-34">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">When to Consider SAP S/4HANA (Trigger Map)</div>
+  <div class="slide-subtitle">本页为Supporting — 何时启动 SAP S/4HANA 的决策触发条件</div>
+  <div class="card"><p style="font-size:13px;color:var(--muted);line-height:1.7">本页为 SAP S/4HANA 升级决策触发条件地图，帮助管理层判断何时、在何种业务规模与复杂度条件下，应启动 SAP S/4HANA 迁移项目。详细内容见原始 PPTX 文件。</p></div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+<!-- SLIDE 35: Data Penetration -->
+<div class="slide" id="slide-35">
+  <div class="slide-meta">附录</div>
+  <div class="slide-title">数据穿透与汇总分析所需工作</div>
+  <div class="slide-subtitle">现阶段一口径、单一数据模型与一份报表，构建高频数据整合与还原数字化分析力</div>
+  <div class="grid-2" style="margin-bottom:1rem;align-items:start">
+    <div class="card">
+      <div class="section-label" style="margin-bottom:.6rem">主要工作项</div>
+      <ul class="blist sm">
+        <li>搭建数据穿透分析模型（SKU → 客户 → 地区 → 公司）</li>
+        <li>实现 P&L 到 SKU 级别的成本追踪</li>
+        <li>建立 GTN/净收入 → 毛利 → 净利润多层穿透</li>
+        <li>整合汇率影响，实现多币种统一汇总</li>
+        <li>数据质量验证与异常值自动识别</li>
+        <li>生成管理层可用的汇总分析报告</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:.6rem">实现路径</div>
+      <ul class="blist sm white">
+        <li>Data Hub 作为统一数据底座</li>
+        <li>SSC 负责数据校验与维护</li>
+        <li>Dashboard 实现穿透下钻功能</li>
+        <li>自动化报表减少手工工作</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-tag">董事会汇报 | Singapore Data Hub × SSC Initiative</div>
+</div>
+
+</main>
+
+<script>
+const total = 35;
+let current = 1;
+
+function buildNav() {
+  const nav = document.getElementById('navSlides');
+  const sections = {1:'Cover',2:'Agenda',3:'Overview',4:'TOM',5:'Arch',6:'Roadmap',7:'Data',8:'Ph1',9:'Benefits',10:'Case',11:'SC1',12:'SC2',13:'MR',14:'Auto',15:'SSC',16:'Pos',17:'Scope',18:'Route',19:'EU',20:'AI',21:'Impl',22:'Ph1-S',23:'Data',24:'RACI',25:'Ph2',26:'Ph3',27:'Cost',28:'Model',29:'Appendix',30:'EPM',31:'Snow',32:'ERP',33:'GERP',34:'SAP',35:'Pene'};
+  for (let i = 1; i <= total; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'nav-dot' + (i === 1 ? ' active' : '');
+    btn.textContent = i;
+    btn.title = sections[i] || 'Slide ' + i;
+    btn.onclick = () => goTo(i);
+    nav.appendChild(btn);
+  }
+}
+
+function goTo(n) {
+  if (n < 1 || n > total) return;
+  document.getElementById('slide-' + current)?.classList.remove('active');
+  document.querySelectorAll('.nav-dot')[current - 1]?.classList.remove('active');
+  current = n;
+  document.getElementById('slide-' + current)?.classList.add('active');
+  document.querySelectorAll('.nav-dot')[current - 1]?.classList.add('active');
+  document.getElementById('slideCounter').textContent = current + ' / ' + total;
+  document.querySelectorAll('.nav-dot')[current - 1]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  window.scrollTo(0, 0);
+}
+
+function changeSlide(dir) { goTo(current + dir); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+});
+
+buildNav();
+</script>
+</body>
+</html>
