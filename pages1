@@ -1,0 +1,189 @@
+
+<style>
+  .slide { font-family: var(--font-sans); padding: 1.5rem; background: #f4f4f0; border-radius: var(--border-radius-lg); }
+  .slide-title { font-size: 18px; font-weight: 500; color: #1a1a1a; margin: 0 0 1rem; }
+  .slide-title span { color: #555; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .panel { border-radius: var(--border-radius-lg); overflow: hidden; }
+  .panel-a { background: #1a2640; color: #fff; }
+  .panel-b { background: #fff; border: 0.5px solid #ccc; color: #1a1a1a; }
+  .panel-header { padding: 0.75rem 1rem; text-align: center; font-size: 15px; font-weight: 500; }
+  .panel-a .panel-header { background: #1e3058; color: #8ab4e8; border-bottom: 1px solid #2c4070; }
+  .panel-b .panel-header { background: #f0f4ff; color: #1e3a8a; border-bottom: 0.5px solid #ccc; }
+  .section { padding: 0.75rem 1rem; }
+  .panel-a .section { border-bottom: 1px solid #2c4070; }
+  .panel-b .section { border-bottom: 0.5px solid #e5e7eb; }
+  .section:last-child { border-bottom: none; }
+  .row-num { display: flex; align-items: flex-start; gap: 0.6rem; }
+  .num-badge { width: 22px; height: 22px; border-radius: 50%; background: #3b5080; color: #8ab4e8; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .panel-b .num-badge { background: #e8edf8; color: #1e3a8a; }
+  .section-label { font-size: 12px; color: #8ab4e8; font-weight: 500; margin-bottom: 4px; }
+  .panel-b .section-label { color: #6b7280; }
+  .section-body { font-size: 12px; line-height: 1.6; color: #c8d6ea; }
+  .panel-b .section-body { color: #374151; }
+  .cost-box { background: #243451; border-radius: 6px; margin-top: 8px; overflow: hidden; }
+  .panel-b .cost-box { background: #f9fafb; border: 0.5px solid #e5e7eb; }
+  .cost-header { background: #2e4472; padding: 6px 10px; font-size: 12px; color: #c8d6ea; display: flex; justify-content: space-between; }
+  .panel-b .cost-header { background: #f0f4ff; color: #374151; }
+  .cost-row { display: flex; justify-content: space-between; padding: 4px 10px; font-size: 12px; color: #a8bdd4; border-top: 1px solid #2c4070; }
+  .panel-b .cost-row { color: #4b5563; border-top: 0.5px solid #e5e7eb; }
+  .cost-label-col { color: #7a9cc0; font-weight: 500; font-size: 11px; padding: 6px 10px 2px; }
+  .panel-b .cost-label-col { color: #6b7280; }
+  .total-row { display: flex; gap: 0; margin-top: 8px; }
+  .total-label { background: #1e3058; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #8ab4e8; border-radius: 4px 0 0 4px; flex: 1; }
+  .total-val { background: #2e4472; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #fff; border-radius: 0 4px 4px 0; }
+  .panel-b .total-label { background: #e8edf8; color: #1e3a8a; }
+  .panel-b .total-val { background: #d1daf5; color: #1e3a8a; }
+  .bullet-list { list-style: none; padding: 0; margin: 6px 0 0; }
+  .bullet-list li { font-size: 12px; color: #a8bdd4; padding: 2px 0 2px 12px; position: relative; line-height: 1.5; }
+  .bullet-list li::before { content: '•'; position: absolute; left: 0; color: #6a8cb0; }
+  .panel-b .bullet-list li { color: #374151; }
+  .bullet-list li strong { color: #c8d6ea; }
+  .panel-b .bullet-list li strong { color: #1e3a8a; }
+  .logos { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .logo-chip { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; background: #2e4472; color: #8ab4e8; }
+  .panel-b .logo-chip { background: #e8edf8; color: #1e3a8a; }
+  .recommendation { margin-top: 1rem; background: #fff; border-radius: var(--border-radius-md); border-left: 3px solid #1e3a8a; padding: 0.6rem 1rem; font-size: 12px; color: #374151; line-height: 1.6; }
+  .rec-label { font-weight: 500; color: #1e3a8a; margin-right: 4px; }
+  .opex-grid { display: grid; grid-template-columns: auto 1fr; gap: 0; }
+  .opex-side { background: #1a2e4a; padding: 6px 8px; font-size: 10px; font-weight: 500; color: #8ab4e8; display: flex; align-items: center; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); border-radius: 0 0 0 4px; }
+  .panel-b .opex-side { background: #e8edf8; color: #1e3a8a; }
+</style>
+
+<div class="slide">
+  <h2 class="slide-title">Product & Delivery Model: <span>产品与合作模式对比 V1</span></h2>
+
+  <div class="cols">
+    <div class="panel panel-a">
+      <div class="panel-header">方案A | Data Hub</div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">1</div>
+          <div>
+            <div class="section-label">本质定位</div>
+            <div class="section-body">构建集团统一数据平台，整合销售、库存、财务、GTN、主数据等，提供单一可信的数据来源和管理看板。解决数据分散、口径不统一、手工报表多、数据质量差、管理层缺乏实时可视化的问题。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">2</div>
+          <div style="width:100%">
+            <div class="section-label">成本分析</div>
+            <div class="cost-box">
+              <div class="cost-header"><span>Capex (S$) 业务分析 + 平台实施</span><span>~</span></div>
+              <div class="cost-label-col">Opex per year (S$)</div>
+              <div class="cost-row"><span>计算用量</span><span>~26,000</span></div>
+              <div class="cost-row"><span>存储</span><span>~1,000</span></div>
+              <div class="cost-row"><span>Data Connector</span><span>~26,000</span></div>
+              <div class="cost-row"><span>(Optional) AI Usage</span><span>~25,000</span></div>
+              <div class="cost-row"><span>(Optional) 运维</span><span>~</span></div>
+            </div>
+            <div class="total-row" style="margin-top:6px">
+              <div class="total-label">Total Estimate</div>
+              <div class="total-val">~S$ 78,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">3</div>
+          <div>
+            <div class="section-label">实施模式</div>
+            <ul class="bullet-list">
+              <li><strong>平台提供方:</strong> Snowflake, Databricks or MS Fabric</li>
+              <li><strong>SI / 数据工程Vendor:</strong> Infinite Lambda – 负责平台、数据管道、建模、Dashboard对接</li>
+              <li>Data Hub PMO + 托管运维/SI Data Owner负责数据提交与质量</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">4</div>
+          <div>
+            <div class="section-label">代表产品</div>
+            <div class="logos">
+              <span class="logo-chip">❄ Snowflake</span>
+              <span class="logo-chip">◈ Databricks</span>
+              <span class="logo-chip">⚡ MS Fabric</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel-b">
+      <div class="panel-header">方案B | EPM</div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">1</div>
+          <div>
+            <div class="section-label">本质定位</div>
+            <div class="section-body">专项预算、预测、合并、管理报表和流程审批的绩效管理平台，提升财务规划与经营分析能力。解决预算/预测效率低、流程不标准、版本混乱、合并复杂、缺乏流程管控的问题。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">2</div>
+          <div style="width:100%">
+            <div class="section-label">成本分析</div>
+            <div class="cost-box">
+              <div class="cost-header"><span>Capex (S$)</span></div>
+              <div class="cost-row"><span>Project Advisory (业务蓝图、流程设计、Bid Management)</span><span>~</span></div>
+              <div class="cost-row"><span>平台实施</span><span>~</span></div>
+              <div class="cost-label-col">Opex per year (S$)</div>
+              <div class="cost-row"><span>License + 基础设施</span><span>~</span></div>
+              <div class="cost-row"><span>运维 + 持续优化</span><span>~</span></div>
+            </div>
+            <div class="total-row" style="margin-top:6px">
+              <div class="total-label" style="background:#e8edf8;color:#1e3a8a">Total Estimate</div>
+              <div class="total-val" style="background:#d1daf5;color:#1e3a8a">S$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">3</div>
+          <div>
+            <div class="section-label">实施模式</div>
+            <ul class="bullet-list">
+              <li><strong>Project Advisory:</strong> PwC (业务蓝图、流程设计、系统选择)</li>
+              <li><strong>产品厂商 + 实施商:</strong> 模型配置、审批流、报表与接口</li>
+              <li>Data Hub PMO + Finance Admin + 托管运维/SI Data Owner负责数据提交与质量</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="row-num">
+          <div class="num-badge">4</div>
+          <div>
+            <div class="section-label">代表产品</div>
+            <div class="logos">
+              <span class="logo-chip">W Workday</span>
+              <span class="logo-chip">⬛ Lucanet</span>
+              <span class="logo-chip">〇 OneStream</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <span class="rec-label">建议</span>
+    Phase 1 若以 Sales、Inventory、Finance、GTN、Master Data 打通为目标，建议优先选择 Data Hub。EPM 更适合作为 Phase 2 后续预算、预测与绩效管理应用层再评估。
+  </div>
+</div>
